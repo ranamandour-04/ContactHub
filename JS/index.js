@@ -247,7 +247,6 @@ function displayContact(index) {
                   </footer>
                 </div>
               </div>`;
-
   contactContainer.innerHTML += contactCard;
 }
 function displayAllContacts() {
