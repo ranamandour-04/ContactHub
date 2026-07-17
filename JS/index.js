@@ -35,7 +35,7 @@ var allContacts = JSON.parse(localStorage.getItem("allContacts")) || [];
 displayCounts();
 displayAllContacts();
 // ^ event handling
-// saveContactBtn.addEventListener("click", addContact);
+saveContactBtn.addEventListener("click", addContact);
 updateContactBtn.addEventListener("click", updateContact);
 // * ====================> Functions
 function addContact() {
@@ -47,7 +47,7 @@ function addContact() {
       title: "Missing Name",
       text: "Please enter a name for the contact!",
     });
-    return 0;
+    return;
   }
   if (phoneNumberInput.value === "") {
     Swal.fire({
@@ -55,7 +55,7 @@ function addContact() {
       title: "Missing Phone Number",
       text: "Please enter a Number for the contact!",
     });
-    return 0;
+    return;
   }
   var isValid =
     validate(nameRegex, fullnameInput) &&
@@ -86,7 +86,9 @@ function addContact() {
       showConfirmButton: false,
       timer: 1500,
     });
-    displayContact(allContacts.length - 1);
+    // displayContact(allContacts.length);
+    contactContainer.innerHTML = "";
+    displayAllContacts();
     displayCounts();
   }
 }
